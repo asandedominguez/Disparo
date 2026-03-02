@@ -1,0 +1,34 @@
+Usuario
+   |
+   | lanzar_ataque(x,y)
+   v
+:Juego
+   |
+   | gestionar_disparo(x,y)
+   v
+:Tablero
+   |
+   | recibir_impacto()
+   v
+:Casilla
+   |
+   | [¿Tiene Nave?]
+   |---- Sí ----> :Nave → restar_vida()
+   |                |
+   |                ← return ("Tocado" / "Hundido")
+   |
+   |---- No ----> return "Agua"
+
+Retorno del resultado hacia arriba hasta Usuario
+
+
+PREGUNTA 1
+Estaría mal diseñado por varios motivos:
+1. Rompería la jerarquía del sistema.
+2. La :Nave no debe conocer al usuario, porque no tendría sentido el juego.
+3. No se respetaria la arquitectura
+
+PREGUNTA 2
+En el caso de que no haya nave no se llamará a :nave y se hirá directamente a :Tablero, por último se enseñará mensaje "Agua".
+
+Se representaría sin dibujar la llamada a :Nave y llendo directamente a tablero
